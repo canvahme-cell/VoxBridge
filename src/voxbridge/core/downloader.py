@@ -7,7 +7,7 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
-from voxbridge.utils.ffmpeg import run_ffmpeg
+from voxbridge.utils.ffmpeg import get_ffmpeg_exe, run_ffmpeg
 
 
 @dataclass
@@ -96,20 +96,36 @@ def _download_with_ytdlp(url: str, target_dir: Path) -> tuple[Path, Path | None]
     import yt_dlp
 
     out_tmpl = str(target_dir / "source.%(ext)s")
-    ydl_opts = {
+    base_opts = {
         "outtmpl": out_tmpl,
         "format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
         "merge_output_format": "mp4",
+        "ffmpeg_location": get_ffmpeg_exe(),
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+    }
+
+    with yt_dlp.YoutubeDL(base_opts) as ydl:
+        ydl.download([url])
+
+    # Best-effort subtitle fetch (YouTube may rate-limit auto-subs with HTTP 429)
+    sub_opts = {
+        "outtmpl": out_tmpl,
+        "skip_download": True,
         "writesubtitles": True,
         "writeautomaticsub": True,
         "subtitlesformat": "vtt/srt/best",
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
+        "ignoreerrors": True,
     }
-
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        ydl.download([url])
+    try:
+        with yt_dlp.YoutubeDL(sub_opts) as ydl:
+            ydl.download([url])
+    except Exception:
+        pass
 
     video_path = _find_cached_video(target_dir)
     if video_path is None:
