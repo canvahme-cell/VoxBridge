@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voxbridge"
+version = "0.1.0"
+description = "Exact Voice Extraction & Visual Style Blueprint Engine for AI Video Agents (Claude Code, Remotion, Muse AI)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "voxbridge Contributors" }]
+dependencies = [
+    "yt-dlp>=2024.12.0",
+    "imageio-ffmpeg>=0.5.1",
+    "pydantic>=2.7.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+ai = [
+    "demucs>=4.0.1",
+    "faster-whisper>=1.0.3",
+    "scenedetect>=0.6.4",
+    "opencv-python-headless>=4.10.0",
+]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+voxbridge = "voxbridge.cli:app"
+voxbridge-mcp = "voxbridge.mcp_server:main"
+voxbridge-api = "voxbridge.api_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voxbridge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

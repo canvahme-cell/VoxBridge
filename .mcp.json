@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "voxbridge": {
+      "command": "voxbridge-mcp",
+      "args": []
+    }
+  }
+}
