@@ -14,13 +14,13 @@ Given a reference video URL (YouTube, Facebook, etc.) or local video file and a 
 
 ```bash
 # Core CLI + MCP Server
-pip install "git+https://github.com/canvahme-cell/VoxBridge-.git"
+pip install "git+https://github.com/canvahme-cell/VoxBridge.git"
 
 # With REST API server (for Muse AI / web agents)
-pip install "voxbridge[api] @ git+https://github.com/canvahme-cell/VoxBridge-.git"
+pip install "voxbridge[api] @ git+https://github.com/canvahme-cell/VoxBridge.git"
 
 # Optional SOTA AI backends (Demucs + faster-whisper + PySceneDetect)
-pip install "voxbridge[ai] @ git+https://github.com/canvahme-cell/VoxBridge-.git"
+pip install "voxbridge[ai] @ git+https://github.com/canvahme-cell/VoxBridge.git"
 ```
 
 ---
@@ -30,7 +30,7 @@ pip install "voxbridge[ai] @ git+https://github.com/canvahme-cell/VoxBridge-.git
 ### 1. Claude Code / Antigravity / Cursor (MCP Server)
 Connect directly from GitHub via `uvx` or local install:
 ```bash
-claude mcp add voxbridge -- uvx --from git+https://github.com/canvahme-cell/VoxBridge- voxbridge-mcp
+claude mcp add voxbridge -- uvx --from git+https://github.com/canvahme-cell/VoxBridge voxbridge-mcp
 ```
 Or include `.mcp.json` in your workspace (already included in this repo).
 

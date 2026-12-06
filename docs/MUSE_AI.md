@@ -9,7 +9,7 @@ This guide explains how **Muse AI** (and any cloud/web AI video agent) connects 
 If Muse AI or an orchestrating coding agent has Python/shell access, it can install `voxbridge` directly from your GitHub repository:
 
 ```bash
-pip install "git+https://github.com/canvahme-cell/VoxBridge-.git"
+pip install "git+https://github.com/canvahme-cell/VoxBridge.git"
 ```
 
 Then run:
@@ -29,7 +29,7 @@ The agent then reads `./bundles/muse_job/muse_payload.json`:
 If Muse AI is running in a cloud/web environment without local shell access, run `voxbridge-api` (locally with a tunnel, or free on Hugging Face Spaces / Render / Docker):
 
 ```bash
-pip install "voxbridge[api] @ git+https://github.com/canvahme-cell/VoxBridge-.git"
+pip install "voxbridge[api] @ git+https://github.com/canvahme-cell/VoxBridge.git"
 voxbridge-api
 ```
 
